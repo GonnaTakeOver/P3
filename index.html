@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home | Demo — Calm Luxury Dining</title>
+    <meta name="description" content="Demo — A place people romanticize. Slow mornings, natural light, and night-cafe energy.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#3A2F28',
+                        terracotta: '#B66A4D',
+                        'terracotta-dark': '#9A553B',
+                        sage: '#8B9873',
+                        cream: '#F3EFE6',
+                        charcoal: '#3A2F28',
+                        marble: '#B9AA98',
+                        gold: '#B9AA98',
+                        black: '#171717',
+                    },
+                    fontFamily: {
+                        display: ['Cormorant Garamond', 'serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                    spacing: {
+                        '18': '4.5rem',
+                        '22': '5.5rem',
+                        '30': '7.5rem',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <div class="loader" id="loader">
+        <div class="loader-logo mb-6"></div>
+        <p class="text-navy/60 font-body text-sm tracking-widest uppercase">Setting the table...</p>
+    </div>
+
+    <div class="mobile-menu lg:hidden" id="mobileMenu">
+        <div class="flex flex-col h-full p-8">
+            <div class="flex justify-between items-center mb-16">
+                <span class="font-display text-2xl text-navy font-semibold">Demo</span>
+                <button id="closeMenu" class="text-navy p-2">
+                    <i data-lucide="x" class="w-8 h-8"></i>
+                </button>
+            </div>
+            <nav class="flex flex-col gap-8">
+                <a href="index.html" class="font-display text-3xl text-navy/90 hover:text-terracotta transition-colors mobile-link">Home</a>
+                <a href="menu.html" class="font-display text-3xl text-navy/90 hover:text-terracotta transition-colors mobile-link">Menu</a>
+                <a href="story.html" class="font-display text-3xl text-navy/90 hover:text-terracotta transition-colors mobile-link">Our Story & Experience</a>
+                <a href="gallery.html" class="font-display text-3xl text-navy/90 hover:text-terracotta transition-colors mobile-link">Gallery</a>
+                <a href="reservations.html" class="font-display text-3xl text-navy/90 hover:text-terracotta transition-colors mobile-link">Reservations & FAQ</a>
+            </nav>
+            <div class="mt-auto">
+                <a href="reservations.html" class="block w-full bg-terracotta text-white text-center py-4 rounded-full font-body font-semibold text-sm tracking-wide uppercase mobile-link">Reserve Table</a>
+            </div>
+        </div>
+    </div>
+
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 nav-transparent">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 lg:h-24">
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <div class="logo-mark w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-terracotta flex items-center justify-center relative overflow-hidden transition-colors">
+                        <span class="font-display text-white text-lg lg:text-xl font-bold">C</span>
+                        <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
+                    </div>
+                    <span class="font-display text-xl lg:text-2xl font-semibold text-white nav-text transition-colors duration-500">Demo</span>
+                </a>
+                <nav class="hidden lg:flex items-center gap-10">
+                    <a href="menu.html" class="nav-link text-white/80 hover:text-white text-sm font-medium tracking-wide uppercase transition-colors hover-underline">Menu</a>
+                    <a href="story.html" class="nav-link text-white/80 hover:text-white text-sm font-medium tracking-wide uppercase transition-colors hover-underline">Our Story</a>
+                    <a href="gallery.html" class="nav-link text-white/80 hover:text-white text-sm font-medium tracking-wide uppercase transition-colors hover-underline">Gallery</a>
+                    <a href="reservations.html" class="nav-link text-white/80 hover:text-white text-sm font-medium tracking-wide uppercase transition-colors hover-underline">Contact</a>
+                </nav>
+                <div class="flex items-center gap-4">
+                    <a href="reservations.html" class="hidden lg:inline-flex magnetic-btn bg-terracotta hover:bg-terracotta-dark text-white px-6 py-3 rounded-full text-sm font-semibold tracking-wide uppercase transition-colors">
+                        Reserve Table
+                    </a>
+                    <button id="openMenu" class="lg:hidden text-white p-2">
+                        <i data-lucide="menu" class="w-7 h-7 nav-text"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+    <section class="hero-section flex flex-col justify-center items-center pb-20" style="padding-top: var(--space-hero-pad);" id="hero">
+        <div class="hero-bg"></div>
+
+        <!-- Floating Particles -->
+        <div class="particle w-3 h-3 top-1/4 left-1/4" style="animation-delay: 0s;"></div>
+        <div class="particle w-2 h-2 top-1/3 right-1/3" style="animation-delay: 2s;"></div>
+        <div class="particle w-4 h-4 bottom-1/3 left-1/3" style="animation-delay: 4s;"></div>
+        <div class="particle w-2 h-2 top-2/3 right-1/4" style="animation-delay: 1s;"></div>
+        <div class="particle w-3 h-3 bottom-1/4 right-1/2" style="animation-delay: 3s;"></div>
+
+        <div class="relative z-10 text-center px-6 hero-content mx-auto">
+            <div class="overflow-hidden mb-6">
+                <p class="hero-subtitle text-gold text-fluid-tagline font-medium uppercase opacity-0">Pure Vegetarian &middot; Mexican &middot; Italian &middot; Continental</p>
+            </div>
+
+            <div class="overflow-hidden mb-8">
+                <h1 class="hero-title font-display text-fluid-hero font-bold text-white tracking-tight">
+                    <span class="block">Where Pure</span>
+                    <span class="block italic text-gold text-fluid-accent">Vegetarian</span>
+                    <span class="block">Meets Global</span>
+                    <span class="block italic text-gold text-fluid-accent">Craft</span>
+                </h1>
+            </div>
+
+            <div class="overflow-hidden mb-12">
+                <p class="hero-desc text-white/90 text-fluid-tagline max-w-2xl mx-auto leading-relaxed opacity-0">
+                    Mexican markets and Italian trattorias, reimagined through Jaipur's vegetarian soul. 
+                    <br class="hidden sm:block">Malviya Nagar &middot; Open daily 11AM–11PM &middot; Parking available
+                </p>
+            </div>
+
+            <div class="hero-cta flex flex-col sm:flex-row gap-4 justify-center items-center opacity-0">
+                <a href="reservations.html" class="magnetic-btn bg-terracotta hover:bg-terracotta-dark text-white px-8 py-4 rounded-full text-fluid-btn font-semibold tracking-wide uppercase transition-all shadow-lg shadow-terracotta/25">
+                    Reserve Your Table
+                </a>
+                <a href="menu.html" class="magnetic-btn border border-white/30 hover:border-white/60 text-white px-8 py-4 rounded-full text-fluid-btn font-semibold tracking-wide uppercase transition-all backdrop-blur-sm hover:bg-white/5">
+                    Explore Menu
+                </a>
+            </div>
+        </div>
+
+        <!-- Scroll Indicator -->
+        <div class="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 opacity-60">
+            <span class="text-white/60 text-xs tracking-widest uppercase">Scroll</span>
+            <div class="w-px h-12 bg-gradient-to-b from-white/60 to-transparent"></div>
+        </div>
+    </section>
+
+    <section class="bg-navy py-6 overflow-hidden" id="socialProof">
+        <div class="relative">
+            <div class="marquee-track whitespace-nowrap">
+                <div class="inline-flex items-center gap-16 px-8">
+                    <span class="text-gold font-display text-lg lg:text-xl flex items-center gap-3">
+                        <i data-lucide="star" class="w-5 h-5 fill-gold"></i> 4.2 on Zomato
+                    </span>
+                    <span class="text-white/60">|</span>
+                    <span class="text-white/90 font-body text-sm lg:text-base flex items-center gap-3">
+                        <i data-lucide="users" class="w-5 h-5 text-sage"></i> 87+ Happy Diners
+                    </span>
+                    <span class="text-white/60">|</span>
+                    <span class="text-sage font-body text-sm lg:text-base flex items-center gap-3">
+                        <i data-lucide="leaf" class="w-5 h-5"></i> 100% Pure Vegetarian
+                    </span>
+                    <span class="text-white/60">|</span>
+                    <span class="text-white/90 font-body text-sm lg:text-base flex items-center gap-3">
+                        <i data-lucide="clock" class="w-5 h-5 text-terracotta"></i> Open 7 Days
+                    </span>
+                    <span class="text-white/60">|</span>
+                    <span class="text-gold font-display text-lg lg:text-xl flex items-center gap-3">
+                        <i data-lucide="map-pin" class="w-5 h-5"></i> Malviya Nagar, Jaipur
+                    </span>
+                    <span class="text-white/60">|</span>
+                </div>
+                <div class="inline-flex items-center gap-16 px-8">
+                    <span class="text-gold font-display text-lg lg:text-xl flex items-center gap-3">
+                        <i data-lucide="star" class="w-5 h-5 fill-gold"></i> 4.2 on Zomato
+                    </span>
+                    <span class="text-white/60">|</span>
+                    <span class="text-white/90 font-body text-sm lg:text-base flex items-center gap-3">
+                        <i data-lucide="users" class="w-5 h-5 text-sage"></i> 87+ Happy Diners
+                    </span>
+                    <span class="text-white/60">|</span>
+                    <span class="text-sage font-body text-sm lg:text-base flex items-center gap-3">
+                        <i data-lucide="leaf" class="w-5 h-5"></i> 100% Pure Vegetarian
+                    </span>
+                    <span class="text-white/60">|</span>
+                    <span class="text-white/90 font-body text-sm lg:text-base flex items-center gap-3">
+                        <i data-lucide="clock" class="w-5 h-5 text-terracotta"></i> Open 7 Days
+                    </span>
+                    <span class="text-white/60">|</span>
+                    <span class="text-gold font-display text-lg lg:text-xl flex items-center gap-3">
+                        <i data-lucide="map-pin" class="w-5 h-5"></i> Malviya Nagar, Jaipur
+                    </span>
+                    <span class="text-white/60">|</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Preview -->
+    <section class="py-24 lg:py-32 bg-cream relative overflow-hidden">
+        <div class="noise-overlay"></div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-2 gap-16 lg:gap-24 items-center">
+                <div class="parallax-container rounded-2xl overflow-hidden reveal-element">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=80" alt="Demo Interior" class="parallax-img w-full h-[350px] lg:h-[500px] object-cover">
+                </div>
+                <div>
+                    <div class="reveal-element">
+                        <p class="text-terracotta text-sm font-semibold tracking-[0.2em] uppercase mb-4">Our Story</p>
+                    </div>
+                    <div class="reveal-element">
+                        <h2 class="font-display text-4xl lg:text-5xl font-bold text-navy leading-tight mb-6">
+                            Crafted for Jaipur,<br><span class="italic text-terracotta">Inspired by the World</span>
+                        </h2>
+                    </div>
+                    <div class="reveal-element">
+                        <p class="text-charcoal/70 text-base lg:text-lg leading-relaxed mb-8">
+                            We believe vegetarian cuisine deserves global reverence. Born from Mexican markets and Italian trattorias, reimagined through Jaipur's vegetarian soul — every dish is crafted without compromise.
+                        </p>
+                    </div>
+                    <div class="reveal-element flex flex-wrap gap-8 mb-10">
+                        <div class="text-center">
+                            <p class="font-display text-3xl font-bold text-navy">100%</p>
+                            <p class="text-sm text-charcoal/60 mt-1">Pure Vegetarian</p>
+                        </div>
+                        <div class="w-px bg-navy/10"></div>
+                        <div class="text-center">
+                            <p class="font-display text-3xl font-bold text-navy">4.2</p>
+                            <p class="text-sm text-charcoal/60 mt-1">Zomato Rating</p>
+                        </div>
+                        <div class="w-px bg-navy/10"></div>
+                        <div class="text-center">
+                            <p class="font-display text-3xl font-bold text-navy">12h</p>
+                            <p class="text-sm text-charcoal/60 mt-1">Daily Service</p>
+                        </div>
+                    </div>
+                    <div class="reveal-element">
+                        <a href="story.html" class="inline-flex items-center gap-2 text-terracotta font-semibold text-sm uppercase tracking-wide hover:gap-4 transition-all">
+                            Read Our Story <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Highlights -->
+    <section class="py-24 lg:py-32 bg-navy relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 reveal-element">
+                <p class="text-sage text-sm font-semibold tracking-[0.2em] uppercase mb-4">From Our Kitchen</p>
+                <h2 class="font-display text-4xl lg:text-5xl xl:text-6xl font-bold text-white leading-tight mb-6">
+                    Signature <span class="italic text-sage">Creations</span>
+                </h2>
+                <p class="text-white/60 text-base lg:text-lg max-w-2xl mx-auto">
+                    Bold flavors from Mexico, Italy, and beyond — all 100% pure vegetarian.
+                </p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="group bg-white/5 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/10 hover:border-terracotta/30 transition-all duration-500 reveal-element">
+                    <div class="overflow-hidden h-56">
+                        <img src="https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?w=600&q=80" alt="Grande Nachos" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-display text-xl font-semibold text-white">Grande Nachos</h3>
+                            <span class="font-display text-lg font-bold text-terracotta">₹390</span>
+                        </div>
+                        <p class="text-white/50 text-sm leading-relaxed">House-made tortilla chips, three-cheese blend, jalapeño crema &amp; mango salsa.</p>
+                    </div>
+                </div>
+                <div class="group bg-white/5 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/10 hover:border-terracotta/30 transition-all duration-500 reveal-element">
+                    <div class="overflow-hidden h-56">
+                        <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600&q=80" alt="Neapolitan Pizza" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-display text-xl font-semibold text-white">Neapolitan Pizza</h3>
+                            <span class="font-display text-lg font-bold text-terracotta">₹520</span>
+                        </div>
+                        <p class="text-white/50 text-sm leading-relaxed">48-hour fermented dough, San Marzano tomatoes, buffalo mozzarella.</p>
+                    </div>
+                </div>
+                <div class="group bg-white/5 backdrop-blur-sm rounded-2xl overflow-hidden border border-white/10 hover:border-terracotta/30 transition-all duration-500 reveal-element">
+                    <div class="overflow-hidden h-56">
+                        <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=600&q=80" alt="Hibiscus Agua Fresca" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-center justify-between mb-2">
+                            <h3 class="font-display text-xl font-semibold text-white">Hibiscus Fresca</h3>
+                            <span class="font-display text-lg font-bold text-terracotta">₹220</span>
+                        </div>
+                        <p class="text-white/50 text-sm leading-relaxed">House-made hibiscus concentrate with lime, mint &amp; sparkling water.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center mt-12 reveal-element">
+                <a href="menu.html" class="inline-flex items-center gap-2 bg-terracotta hover:bg-terracotta-dark text-white px-8 py-4 rounded-full text-sm font-semibold uppercase tracking-wide transition-colors">
+                    <i data-lucide="book-open" class="w-4 h-4"></i> View Full Menu
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Teaser -->
+    <section class="py-24 lg:py-32 bg-cream relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 reveal-element">
+                <p class="text-terracotta text-sm font-semibold tracking-[0.2em] uppercase mb-4">The Space</p>
+                <h2 class="font-display text-4xl lg:text-5xl xl:text-6xl font-bold text-navy leading-tight">
+                    Step Inside <span class="italic text-terracotta">Demo</span>
+                </h2>
+            </div>
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-6">
+                <div class="gallery-item rounded-xl col-span-2 row-span-2 reveal-element">
+                    <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=800&q=80" alt="Main Dining" class="w-full h-full object-cover min-h-[300px] lg:min-h-[500px]">
+                </div>
+                <div class="gallery-item rounded-xl reveal-element">
+                    <img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=600&q=80" alt="Warm Lighting" class="w-full h-full object-cover min-h-[200px]">
+                </div>
+                <div class="gallery-item rounded-xl reveal-element">
+                    <img src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=600&q=80" alt="Plated Dish" class="w-full h-full object-cover min-h-[200px]">
+                </div>
+                <div class="gallery-item rounded-xl col-span-2 reveal-element">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=800&q=80" alt="Outdoor Terrace" class="w-full h-full object-cover min-h-[200px]">
+                </div>
+            </div>
+            <div class="text-center mt-12 reveal-element">
+                <a href="gallery.html" class="inline-flex items-center gap-2 text-terracotta font-semibold text-sm uppercase tracking-wide hover:gap-4 transition-all">
+                    See Full Gallery <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 lg:py-32 bg-cream relative" id="testimonials">
+        <div class="noise-overlay"></div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16 reveal-element">
+                <p class="text-terracotta text-sm font-semibold tracking-[0.2em] uppercase mb-4">What Diners Say</p>
+                <h2 class="font-display text-4xl lg:text-5xl xl:text-6xl font-bold text-navy leading-tight">
+                    Loved by <span class="italic text-terracotta">Jaipur</span>
+                </h2>
+            </div>
+
+            <!-- Testimonial Carousel -->
+            <div class="relative max-w-4xl mx-auto">
+                <div class="overflow-hidden" id="testimonialContainer">
+                    <div class="flex transition-transform duration-700 ease-out" id="testimonialTrack">
+                        <!-- Review 1 -->
+                        <div class="testimonial-slide w-full flex-shrink-0 px-4">
+                            <div class="bg-white rounded-2xl p-8 lg:p-12 shadow-sm">
+                                <div class="flex items-center gap-1 mb-6">
+                                    <i data-lucide="star" class="w-5 h-5 fill-gold text-gold"></i>
+                                    <i data-lucide="star" class="w-5 h-5 fill-gold text-gold"></i>
+                                    <i data-lucide="star" class="w-5 h-5 fill-gold text-gold"></i>
+                                    <i data-lucide="star" class="w-5 h-5 fill-gold text-gold"></i>
+                                    <i data-lucide="star" class="w-5 h-5 fill-gold text-gold"></i>
+                                </div>
+                                <p class="font-display text-xl lg:text-2xl text-navy leading-relaxed mb-8 italic">
+                                    "The guacamole here is unlike anything else in Jaipur. Fresh, vibrant, and the Salsa Macha adds this incredible depth. The ambience with the terracotta seating and art makes it perfect for a date night."
+                                </p>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-full bg-navy/10 flex items-center justify-center">
+                                        <span class="font-display text-navy font-bold">AS</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-navy">Amit Sharma</p>
+                                        <p class="text-sm text-charcoal/60">Zomato Reviewer &middot; 5★</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Review 2 -->
+                        <div class="testimonial-slide w-full flex-shrink-0 px-4">
+                            <div class="bg-white rounded-2xl p-8 lg:p-12 shadow-sm">
+                                <div class="flex items-center gap-1 mb-6">
+                                    <i data-lucide="star" class="w-5 h-5 fill-gold text-gold"></i>
+                                    <i data-lucide="star" class="w-5 h-5 fill-gold text-gold"></i>
+                                    <i data-lucide="star" class="w-5 h-5 fill-gold text-gold"></i>
+                                    <i data-lucide="star" class="w-5 h-5 fill-gold text-gold"></i>
+                                    <i data-lucide="star" class="w-5 h-5 text-navy/20"></i>
+                                </div>
+                                <p class="font-display text-xl lg:text-2xl text-navy leading-relaxed mb-8 italic">
+                                    "Finally, a place in Jaipur that takes pure vegetarian global cuisine seriously. The Neapolitan pizza is legit — proper char on the crust, quality cheese. And parking is a huge plus in this area!"
+                                </p>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-full bg-terracotta/10 flex items-center justify-center">
+                                        <span class="font-display text-terracotta font-bold">PK</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-navy">Priya Kapoor</p>
+                                        <p class="text-sm text-charcoal/60">Google Review &middot; 4★</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Review 3 -->
+                        <div class="testimonial-slide w-full flex-shrink-0 px-4">
+                            <div class="bg-white rounded-2xl p-8 lg:p-12 shadow-sm">
+                                <div class="flex items-center gap-1 mb-6">
+                                    <i data-lucide="star" class="w-5 h-5 fill-gold text-gold"></i>
+                                    <i data-lucide="star" class="w-5 h-5 fill-gold text-gold"></i>
+                                    <i data-lucide="star" class="w-5 h-5 fill-gold text-gold"></i>
+                                    <i data-lucide="star" class="w-5 h-5 fill-gold text-gold"></i>
+                                    <i data-lucide="star" class="w-5 h-5 fill-gold text-gold"></i>
+                                </div>
+                                <p class="font-display text-xl lg:text-2xl text-navy leading-relaxed mb-8 italic">
+                                    "Hosted my sister's birthday here and the team was incredibly accommodating. The terrace with the art murals made for stunning photos. Every dish was plated like art. Highly recommend for celebrations."
+                                </p>
+                                <div class="flex items-center gap-4">
+                                    <div class="w-12 h-12 rounded-full bg-sage/20 flex items-center justify-center">
+                                        <span class="font-display text-sage font-bold">RJ</span>
+                                    </div>
+                                    <div>
+                                        <p class="font-semibold text-navy">Rahul Jain</p>
+                                        <p class="text-sm text-charcoal/60">District Review &middot; 5★</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Navigation -->
+                <div class="flex justify-center items-center gap-4 mt-10">
+                    <button id="prevTestimonial" class="w-12 h-12 rounded-full border border-navy/20 flex items-center justify-center hover:bg-navy hover:text-white transition-all">
+                        <i data-lucide="arrow-left" class="w-5 h-5"></i>
+                    </button>
+                    <div class="flex gap-2" id="testimonialDots">
+                        <button class="w-2 h-2 rounded-full bg-terracotta testimonial-dot active"></button>
+                        <button class="w-2 h-2 rounded-full bg-navy/20 testimonial-dot"></button>
+                        <button class="w-2 h-2 rounded-full bg-navy/20 testimonial-dot"></button>
+                    </div>
+                    <button id="nextTestimonial" class="w-12 h-12 rounded-full border border-navy/20 flex items-center justify-center hover:bg-navy hover:text-white transition-all">
+                        <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-24 lg:py-32 bg-navy relative overflow-hidden" id="newsletter">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-terracotta/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-gold/10 rounded-full blur-3xl"></div>
+
+        <div class="max-w-3xl mx-auto px-6 lg:px-8 text-center relative z-10">
+            <div class="reveal-element">
+                <div class="w-16 h-16 rounded-full bg-terracotta/20 flex items-center justify-center mx-auto mb-6">
+                    <i data-lucide="mail" class="w-8 h-8 text-terracotta"></i>
+                </div>
+            </div>
+            <div class="reveal-element">
+                <h2 class="font-display text-4xl lg:text-5xl font-bold text-white leading-tight mb-6">
+                    Join the <span class="italic text-gold">Demo Circle</span>
+                </h2>
+            </div>
+            <div class="reveal-element">
+                <p class="text-white/60 text-base lg:text-lg mb-10 max-w-xl mx-auto">
+                    Birthday rewards, exclusive tastings, first-access events, and 15% off your first visit when you sign up. No spam, just good food and good vibes.
+                </p>
+            </div>
+
+            <form id="newsletterForm" class="flex flex-col sm:flex-row gap-4 max-w-lg mx-auto reveal-element">
+                <input type="email" placeholder="Enter your email" 
+                       class="form-input flex-1 px-6 py-4 rounded-full text-white placeholder-white/40 bg-white/10 border-white/20" required>
+                <button type="submit" class="magnetic-btn bg-terracotta hover:bg-terracotta-dark text-white px-8 py-4 rounded-full text-sm font-semibold uppercase tracking-wide transition-all whitespace-nowrap">
+                    Join Now
+                </button>
+            </form>
+
+            <div id="newsletterSuccess" class="hidden mt-8">
+                <p class="text-sage font-medium">Welcome to the Demo Circle! Check your inbox for a special welcome offer.</p>
+            </div>
+
+            <div class="flex justify-center gap-8 mt-12 reveal-element">
+                <a href="https://instagram.com/demo" target="_blank" class="text-white/40 hover:text-white transition-colors">
+                    <i data-lucide="instagram" class="w-6 h-6"></i>
+                </a>
+                <a href="#" class="text-white/40 hover:text-white transition-colors">
+                    <i data-lucide="facebook" class="w-6 h-6"></i>
+                </a>
+                <a href="#" class="text-white/40 hover:text-white transition-colors">
+                    <i data-lucide="twitter" class="w-6 h-6"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+    <footer class="bg-black border-t border-white/10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div class="lg:col-span-1">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-terracotta flex items-center justify-center">
+                            <span class="font-display text-white text-lg font-bold">C</span>
+                        </div>
+                        <span class="font-display text-xl font-semibold text-white">Demo</span>
+                    </div>
+                    <p class="text-white/50 text-sm leading-relaxed mb-6">
+                        A place people romanticize. Slow, earthy, and cultured dining.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/40 hover:bg-terracotta hover:text-white transition-all">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/40 hover:bg-terracotta hover:text-white transition-all">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-display text-white font-semibold mb-6">Explore</h4>
+                    <ul class="space-y-3">
+                        <li><a href="menu.html" class="text-white/50 hover:text-terracotta text-sm transition-colors">Our Menu</a></li>
+                        <li><a href="story.html" class="text-white/50 hover:text-terracotta text-sm transition-colors">Our Story</a></li>
+                        <li><a href="gallery.html" class="text-white/50 hover:text-terracotta text-sm transition-colors">Gallery</a></li>
+                        <li><a href="reservations.html" class="text-white/50 hover:text-terracotta text-sm transition-colors">Reservations</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-display text-white font-semibold mb-6">Contact</h4>
+                    <ul class="space-y-3">
+                        <li class="text-white/50 text-sm flex items-start gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 mt-0.5 flex-shrink-0"></i>
+                            C11, Lal Bahadur Nagar, Jaipur
+                        </li>
+                        <li class="text-white/50 text-sm flex items-center gap-2">
+                            <i data-lucide="phone" class="w-4 h-4 flex-shrink-0"></i>
+                            +91 98XXX XXXXX
+                        </li>
+                        <li class="text-white/50 text-sm flex items-center gap-2">
+                            <i data-lucide="clock" class="w-4 h-4 flex-shrink-0"></i>
+                            Daily 11AM – 11PM
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="section-divider mb-8"></div>
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-white/30 text-sm">&copy; 2026 Demo. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <div class="sticky-cta lg:hidden bg-white border-t border-navy/10 p-4 shadow-lg" id="stickyCta">
+        <div class="flex gap-3">
+            <a href="tel:+9198XXXXXXXX" class="flex-1 flex items-center justify-center gap-2 bg-navy/5 text-navy py-3 rounded-full text-sm font-semibold">
+                <i data-lucide="phone" class="w-4 h-4"></i> Call
+            </a>
+            <a href="reservations.html" class="flex-[2] flex items-center justify-center gap-2 bg-terracotta text-white py-3 rounded-full text-sm font-semibold">
+                <i data-lucide="calendar" class="w-4 h-4"></i> Reserve Table
+            </a>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>

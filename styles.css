@@ -1,0 +1,413 @@
+:root {
+    --navy: #3A2F28;
+    --terracotta: #B66A4D;
+    --sage: #8B9873;
+    --cream: #F3EFE6;
+    --gold: #B9AA98;
+    --black: #171717;
+
+    /* Responsive Typography System */
+    --text-hero: clamp(3rem, 8vw, 8rem);
+    --text-hero-accent: clamp(2.5rem, 7vw, 6rem);
+    --text-tagline: clamp(0.8rem, 1.5vw, 1.2rem);
+    --text-btn: clamp(0.9rem, 1vw, 1rem);
+
+    /* Responsive Spacing System */
+    --space-hero-pad: clamp(4rem, 10vh, 8rem);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: auto;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--cream);
+    color: var(--navy);
+    overflow-x: hidden;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 8px;
+}
+::-webkit-scrollbar-track {
+    background: var(--cream);
+}
+::-webkit-scrollbar-thumb {
+    background: var(--sage);
+    border-radius: 4px;
+}
+
+/* Lenis */
+html.lenis, html.lenis body {
+    height: auto;
+}
+.lenis.lenis-smooth {
+    scroll-behavior: auto !important;
+}
+
+/* Hero */
+.hero-section {
+    position: relative;
+    width: 100%;
+    min-height: 100vh;
+    height: auto;
+    overflow: hidden;
+    background-color: var(--sage);
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background: #111;
+}
+
+.hero-bg::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?w=1920&q=80') center/cover;
+    opacity: 0.85;
+}
+
+.hero-bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0.4) 0%, rgba(0, 0, 0, 0.1) 40%, rgba(0, 0, 0, 0.7) 100%);
+}
+
+.hero-content {
+    max-width: clamp(320px, 80vw, 950px);
+    width: 100%;
+}
+
+.text-fluid-hero {
+    font-size: var(--text-hero);
+    line-height: 1.1;
+    text-shadow: 0 4px 24px rgba(0,0,0,0.3);
+}
+
+.text-fluid-accent {
+    font-size: var(--text-hero-accent);
+    line-height: 1.1;
+    text-shadow: 0 4px 24px rgba(0,0,0,0.3);
+}
+
+.text-fluid-tagline {
+    font-size: var(--text-tagline);
+    letter-spacing: 0.3em;
+    text-shadow: 0 2px 12px rgba(0,0,0,0.5);
+}
+
+.text-fluid-btn {
+    font-size: var(--text-btn);
+}
+
+/* Floating particles */
+.particle {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--cream);
+    opacity: 0.2;
+    animation: float 8s ease-in-out infinite;
+}
+
+@keyframes float {
+    0%, 100% { transform: translateY(0) scale(1); }
+    50% { transform: translateY(-30px) scale(1.1); }
+}
+
+/* Navigation */
+.nav-glass {
+    background: rgba(243, 239, 230, 0.95);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid rgba(58, 47, 40, 0.08);
+}
+.nav-glass .nav-link, .nav-glass .nav-text {
+    color: var(--navy) !important;
+}
+.nav-glass .hover-underline::after {
+    background: var(--terracotta);
+}
+.nav-glass .logo-mark {
+    background: var(--navy) !important;
+}
+.nav-glass .logo-mark span {
+    color: var(--cream) !important;
+}
+
+.nav-transparent {
+    background: rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+/* Magnetic Button */
+.magnetic-btn {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.magnetic-btn:hover {
+    transform: scale(1.03);
+}
+
+/* Text Reveal */
+.reveal-text {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0% 100%);
+}
+
+.reveal-line {
+    display: block;
+    transform: translateY(100%);
+    opacity: 0;
+}
+
+/* Menu Cards */
+.dish-card {
+    transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.dish-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 60px rgba(58, 47, 40, 0.08);
+}
+
+.dish-card:hover .dish-img {
+    transform: scale(1.08);
+}
+
+.dish-img {
+    transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Gallery Masonry */
+.gallery-item {
+    overflow: hidden;
+    position: relative;
+}
+
+.gallery-item::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, rgba(58,47,40,0.6) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity 0.5s ease;
+}
+
+.gallery-item:hover::after {
+    opacity: 1;
+}
+
+.gallery-item:hover img {
+    transform: scale(1.1);
+}
+
+.gallery-item img {
+    transition: transform 0.8s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Testimonial Carousel */
+.testimonial-card {
+    transition: all 0.5s ease;
+}
+
+.testimonial-card.active {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.testimonial-card.inactive {
+    opacity: 0.4;
+    transform: scale(0.9);
+}
+
+/* Form Inputs */
+.form-input {
+    background: transparent;
+    border: 1.5px solid rgba(58, 47, 40, 0.2);
+    transition: all 0.3s ease;
+}
+
+.form-input:focus {
+    border-color: var(--sage);
+    outline: none;
+    box-shadow: 0 0 0 4px rgba(139, 152, 115, 0.1);
+}
+.form-input.bg-white\/10:focus {
+    border-color: var(--sage);
+    box-shadow: 0 0 0 4px rgba(139, 152, 115, 0.2);
+}
+
+/* Dietary Tags */
+.tag-vegan { background: var(--sage); color: white; }
+.tag-jain { background: var(--gold); color: white; }
+.tag-glutenfree { background: #7BA7BC; color: white; }
+.tag-spicy { background: var(--terracotta); color: white; }
+
+/* Marquee */
+.marquee-track {
+    display: flex;
+    animation: marquee 30s linear infinite;
+}
+
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+/* Parallax Image Container */
+.parallax-container {
+    overflow: hidden;
+}
+
+.parallax-img {
+    will-change: transform;
+}
+
+/* Section Divider */
+.section-divider {
+    height: 1px;
+    background: linear-gradient(to right, transparent, rgba(58,47,40,0.15), transparent);
+}
+
+
+
+/* Loading Screen */
+.loader {
+    position: fixed;
+    inset: 0;
+    background: var(--cream);
+    z-index: 10000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+.loader-logo {
+    width: 80px;
+    height: 80px;
+    border: 3px solid rgba(58,47,40,0.1);
+    border-top-color: var(--sage);
+    border-radius: 50%;
+    animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
+}
+
+/* Mobile Menu */
+.mobile-menu {
+    position: fixed;
+    inset: 0;
+    background: var(--cream);
+    z-index: 100;
+    transform: translateX(100%);
+    transition: transform 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.mobile-menu.open {
+    transform: translateX(0);
+}
+
+/* Accordion */
+.accordion-content {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.accordion-item.open .accordion-content {
+    max-height: 500px;
+}
+
+.accordion-icon {
+    transition: transform 0.3s ease;
+}
+
+.accordion-item.open .accordion-icon {
+    transform: rotate(45deg);
+}
+
+/* Sticky CTA Bar (Mobile) */
+.sticky-cta {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    z-index: 50;
+    transform: translateY(100%);
+    transition: transform 0.4s ease;
+}
+
+.sticky-cta.visible {
+    transform: translateY(0);
+}
+
+/* Image mask reveal */
+.mask-reveal {
+    clip-path: inset(0 100% 0 0);
+}
+
+.mask-reveal.revealed {
+    clip-path: inset(0 0% 0 0);
+    transition: clip-path 1.2s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+/* Smooth underline */
+.hover-underline {
+    position: relative;
+}
+
+.hover-underline::after {
+    content: '';
+    position: absolute;
+    bottom: -2px;
+    left: 0;
+    width: 0;
+    height: 1.5px;
+    background: var(--sage);
+    transition: width 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.hover-underline:hover::after {
+    width: 100%;
+}
+
+/* Noise texture overlay */
+.noise-overlay {
+    position: absolute;
+    inset: 0;
+    opacity: 0.04;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+}
+
+/* Selection */
+::selection {
+    background: var(--sage);
+    color: white;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .hero-section {
+        min-height: 600px;
+    }
+}

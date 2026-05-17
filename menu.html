@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | Demo — Calm Luxury Dining</title>
+    <meta name="description" content="Demo — A place people romanticize. Slow mornings, natural light, and night-cafe energy.">
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#3A2F28',
+                        terracotta: '#B66A4D',
+                        'terracotta-dark': '#9A553B',
+                        sage: '#8B9873',
+                        cream: '#F3EFE6',
+                        charcoal: '#3A2F28',
+                        marble: '#B9AA98',
+                        gold: '#B9AA98',
+                        black: '#171717',
+                    },
+                    fontFamily: {
+                        display: ['Cormorant Garamond', 'serif'],
+                        body: ['Inter', 'sans-serif'],
+                    },
+                    spacing: {
+                        '18': '4.5rem',
+                        '22': '5.5rem',
+                        '30': '7.5rem',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <div class="loader" id="loader">
+        <div class="loader-logo mb-6"></div>
+        <p class="text-navy/60 font-body text-sm tracking-widest uppercase">Setting the table...</p>
+    </div>
+
+    <div class="cursor-dot hidden lg:block" id="cursor"></div>
+
+    <div class="mobile-menu lg:hidden" id="mobileMenu">
+        <div class="flex flex-col h-full p-8">
+            <div class="flex justify-between items-center mb-16">
+                <span class="font-display text-2xl text-navy font-semibold">Demo</span>
+                <button id="closeMenu" class="text-navy p-2">
+                    <i data-lucide="x" class="w-8 h-8"></i>
+                </button>
+            </div>
+            <nav class="flex flex-col gap-8">
+                <a href="index.html" class="font-display text-3xl text-navy/90 hover:text-terracotta transition-colors mobile-link">Home</a>
+                <a href="menu.html" class="font-display text-3xl text-navy/90 hover:text-terracotta transition-colors mobile-link">Menu</a>
+                <a href="story.html" class="font-display text-3xl text-navy/90 hover:text-terracotta transition-colors mobile-link">Our Story & Experience</a>
+                <a href="gallery.html" class="font-display text-3xl text-navy/90 hover:text-terracotta transition-colors mobile-link">Gallery</a>
+                <a href="reservations.html" class="font-display text-3xl text-navy/90 hover:text-terracotta transition-colors mobile-link">Reservations & FAQ</a>
+            </nav>
+            <div class="mt-auto">
+                <a href="reservations.html" class="block w-full bg-terracotta text-white text-center py-4 rounded-full font-body font-semibold text-sm tracking-wide uppercase mobile-link">Reserve Table</a>
+            </div>
+        </div>
+    </div>
+
+    <header id="navbar" class="fixed top-0 left-0 right-0 z-50 transition-all duration-500 nav-transparent">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20 lg:h-24">
+                <a href="index.html" class="flex items-center gap-3 group">
+                    <div class="logo-mark w-10 h-10 lg:w-12 lg:h-12 rounded-full bg-terracotta flex items-center justify-center relative overflow-hidden transition-colors">
+                        <span class="font-display text-white text-lg lg:text-xl font-bold">C</span>
+                        <div class="absolute inset-0 bg-white/20 translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
+                    </div>
+                    <span class="font-display text-xl lg:text-2xl font-semibold text-white nav-text transition-colors duration-500">Demo</span>
+                </a>
+                <nav class="hidden lg:flex items-center gap-10">
+                    <a href="menu.html" class="nav-link text-white/80 hover:text-white text-sm font-medium tracking-wide uppercase transition-colors hover-underline">Menu</a>
+                    <a href="story.html" class="nav-link text-white/80 hover:text-white text-sm font-medium tracking-wide uppercase transition-colors hover-underline">Our Story</a>
+                    <a href="gallery.html" class="nav-link text-white/80 hover:text-white text-sm font-medium tracking-wide uppercase transition-colors hover-underline">Gallery</a>
+                    <a href="reservations.html" class="nav-link text-white/80 hover:text-white text-sm font-medium tracking-wide uppercase transition-colors hover-underline">Contact</a>
+                </nav>
+                <div class="flex items-center gap-4">
+                    <a href="reservations.html" class="hidden lg:inline-flex magnetic-btn bg-terracotta hover:bg-terracotta-dark text-white px-6 py-3 rounded-full text-sm font-semibold tracking-wide uppercase transition-colors">
+                        Reserve Table
+                    </a>
+                    <button id="openMenu" class="lg:hidden text-white p-2">
+                        <i data-lucide="menu" class="w-7 h-7 nav-text"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Signature Dishes -->
+    <section class="pt-32 pb-24 lg:pt-40 lg:pb-32 bg-cream relative overflow-hidden" id="signatures">
+        <div class="noise-overlay"></div>
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-20 reveal-element">
+                <p class="text-terracotta text-sm font-semibold tracking-[0.2em] uppercase mb-4">Chef Recommends</p>
+                <h1 class="font-display text-4xl lg:text-5xl xl:text-6xl font-bold text-navy leading-tight">
+                    Signature <span class="italic text-terracotta">Creations</span>
+                </h1>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center mb-24 lg:mb-32">
+                <div class="parallax-container rounded-2xl overflow-hidden order-2 lg:order-1">
+                    <img src="https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?w=800&q=80" alt="Grande Nachos" class="parallax-img w-full h-[350px] lg:h-[500px] object-cover">
+                </div>
+                <div class="order-1 lg:order-2">
+                    <div class="reveal-element">
+                        <span class="inline-block bg-gold/20 text-navy text-xs font-bold px-4 py-2 rounded-full uppercase tracking-wider mb-6">Most Popular</span>
+                    </div>
+                    <div class="reveal-element">
+                        <h3 class="font-display text-3xl lg:text-4xl font-bold text-navy mb-4">Grande Nachos</h3>
+                    </div>
+                    <div class="reveal-element">
+                        <p class="text-charcoal/70 text-base lg:text-lg leading-relaxed mb-6">
+                            Our house-made tortilla chips are fried to order, layered with a three-cheese blend, black beans, pickled jalapeños, and finished with our signature mango salsa and jalapeño crema.
+                        </p>
+                    </div>
+                    <div class="reveal-element flex items-center gap-6 mb-8">
+                        <span class="font-display text-2xl font-bold text-terracotta">₹390</span>
+                        <div class="flex gap-2">
+                            <span class="tag-vegan text-xs px-3 py-1 rounded-full font-medium">Vegan</span>
+                            <span class="tag-spicy text-xs px-3 py-1 rounded-full font-medium">Spicy</span>
+                        </div>
+                    </div>
+                    <div class="reveal-element">
+                        <a href="reservations.html" class="inline-flex items-center gap-2 bg-navy text-white px-6 py-3 rounded-full text-sm font-semibold uppercase tracking-wide hover:bg-terracotta transition-colors">
+                            <i data-lucide="calendar" class="w-4 h-4"></i> Reserve to Try
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+                <div class="order-1">
+                    <div class="reveal-element">
+                        <span class="inline-block bg-terracotta/10 text-terracotta text-xs font-bold px-4 py-2 rounded-full uppercase tracking-wider mb-6">Chef's Pick</span>
+                    </div>
+                    <div class="reveal-element">
+                        <h3 class="font-display text-3xl lg:text-4xl font-bold text-navy mb-4">Neapolitan Pizza</h3>
+                    </div>
+                    <div class="reveal-element">
+                        <p class="text-charcoal/70 text-base lg:text-lg leading-relaxed mb-6">
+                            We ferment our dough for 48 hours using Italian 00 flour, top it with San Marzano tomatoes, and finish with buffalo mozzarella and fresh basil. Baked at 450°C in our stone oven.
+                        </p>
+                    </div>
+                    <div class="reveal-element flex items-center gap-6 mb-8">
+                        <span class="font-display text-2xl font-bold text-terracotta">₹520</span>
+                        <div class="flex gap-2">
+                            <span class="tag-jain text-xs px-3 py-1 rounded-full font-medium">Jain</span>
+                            <span class="tag-spicy text-xs px-3 py-1 rounded-full font-medium">Spicy Option</span>
+                        </div>
+                    </div>
+                    <div class="reveal-element">
+                        <a href="reservations.html" class="inline-flex items-center gap-2 bg-navy text-white px-6 py-3 rounded-full text-sm font-semibold uppercase tracking-wide hover:bg-terracotta transition-colors">
+                            <i data-lucide="calendar" class="w-4 h-4"></i> Reserve to Try
+                        </a>
+                    </div>
+                </div>
+                <div class="parallax-container rounded-2xl overflow-hidden order-2">
+                    <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=800&q=80" alt="Neapolitan Pizza" class="parallax-img w-full h-[350px] lg:h-[500px] object-cover">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Full Menu Grid -->
+    <section class="py-24 lg:py-32 bg-cream relative" id="menu">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-16 reveal-element">
+                <p class="text-terracotta text-sm font-semibold tracking-[0.2em] uppercase mb-4">The Menu</p>
+                <h2 class="font-display text-4xl lg:text-5xl xl:text-6xl font-bold text-navy leading-tight mb-6">
+                    A Menu Built on<br><span class="italic text-terracotta">Curiosity</span>
+                </h2>
+                <p class="text-charcoal/60 text-base lg:text-lg max-w-2xl mx-auto">
+                    From Neapolitan pizzas fired to order, to guacamole made fresh at your table — this is food that surprises, satisfies, and stays with you.
+                </p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3 mb-16 reveal-element" id="menuFilters">
+                <button class="menu-filter active bg-navy text-white px-6 py-3 rounded-full text-sm font-medium transition-all" data-filter="all">All</button>
+                <button class="menu-filter bg-white text-navy border border-navy/10 px-6 py-3 rounded-full text-sm font-medium hover:border-terracotta hover:text-terracotta transition-all" data-filter="starters">Starters</button>
+                <button class="menu-filter bg-white text-navy border border-navy/10 px-6 py-3 rounded-full text-sm font-medium hover:border-terracotta hover:text-terracotta transition-all" data-filter="mexican">Mexican</button>
+                <button class="menu-filter bg-white text-navy border border-navy/10 px-6 py-3 rounded-full text-sm font-medium hover:border-terracotta hover:text-terracotta transition-all" data-filter="italian">Italian</button>
+                <button class="menu-filter bg-white text-navy border border-navy/10 px-6 py-3 rounded-full text-sm font-medium hover:border-terracotta hover:text-terracotta transition-all" data-filter="continental">Continental</button>
+                <button class="menu-filter bg-white text-navy border border-navy/10 px-6 py-3 rounded-full text-sm font-medium hover:border-terracotta hover:text-terracotta transition-all" data-filter="beverages">Beverages</button>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8" id="menuGrid">
+                <div class="dish-card bg-white rounded-xl overflow-hidden shadow-sm" data-category="mexican starters">
+                    <div class="overflow-hidden h-56">
+                        <img src="https://images.unsplash.com/photo-1513456852971-30c0b8199d4d?w=600&q=80" alt="Grande Nachos" class="dish-img w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="font-display text-xl font-semibold text-navy">Grande Nachos</h3>
+                            <span class="font-display text-lg font-bold text-terracotta">₹390</span>
+                        </div>
+                        <p class="text-charcoal/60 text-sm leading-relaxed mb-4">Crisp, loaded, and made for sharing. House-made tortilla chips with three-cheese blend, jalapeño crema, and mango salsa.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tag-vegan text-xs px-3 py-1 rounded-full font-medium">Vegan</span>
+                            <span class="tag-spicy text-xs px-3 py-1 rounded-full font-medium">Spicy</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="dish-card bg-white rounded-xl overflow-hidden shadow-sm" data-category="mexican">
+                    <div class="overflow-hidden h-56">
+                        <img src="https://images.unsplash.com/photo-1615870216519-2f9fa575fa5c?w=600&q=80" alt="Guacamole" class="dish-img w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="font-display text-xl font-semibold text-navy">Guacamole &amp; Salsa Macha</h3>
+                            <span class="font-display text-lg font-bold text-terracotta">₹490</span>
+                        </div>
+                        <p class="text-charcoal/60 text-sm leading-relaxed mb-4">Avocado perfection with toasted sesame and our signature Salsa Macha. Served with warm artisan flatbread.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tag-vegan text-xs px-3 py-1 rounded-full font-medium">Vegan</span>
+                            <span class="tag-glutenfree text-xs px-3 py-1 rounded-full font-medium">Gluten-Free</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="dish-card bg-white rounded-xl overflow-hidden shadow-sm" data-category="italian">
+                    <div class="overflow-hidden h-56">
+                        <img src="https://images.unsplash.com/photo-1574071318508-1cdbab80d002?w=600&q=80" alt="Neapolitan Pizza" class="dish-img w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="font-display text-xl font-semibold text-navy">Neapolitan Pizza</h3>
+                            <span class="font-display text-lg font-bold text-terracotta">₹520</span>
+                        </div>
+                        <p class="text-charcoal/60 text-sm leading-relaxed mb-4">Wood-fermented dough, San Marzano tomato base, and buffalo mozzarella. The way Naples intended.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tag-jain text-xs px-3 py-1 rounded-full font-medium">Jain</span>
+                            <span class="tag-spicy text-xs px-3 py-1 rounded-full font-medium">Spicy Option</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="dish-card bg-white rounded-xl overflow-hidden shadow-sm" data-category="mexican">
+                    <div class="overflow-hidden h-56">
+                        <img src="https://images.unsplash.com/photo-1565557623262-b51c2513a641?w=600&q=80" alt="Birria Tacos" class="dish-img w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="font-display text-xl font-semibold text-navy">Vegetarian Birria</h3>
+                            <span class="font-display text-lg font-bold text-terracotta">₹580</span>
+                        </div>
+                        <p class="text-charcoal/60 text-sm leading-relaxed mb-4">Slow-braised jackfruit in adobo consommé, served with corn tortillas, cilantro, and onion.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tag-vegan text-xs px-3 py-1 rounded-full font-medium">Vegan</span>
+                            <span class="tag-spicy text-xs px-3 py-1 rounded-full font-medium">Spicy</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="dish-card bg-white rounded-xl overflow-hidden shadow-sm" data-category="starters continental">
+                    <div class="overflow-hidden h-56">
+                        <img src="https://images.unsplash.com/photo-1572695157366-5e585ab2b69f?w=600&q=80" alt="Aubergine Crostini" class="dish-img w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="font-display text-xl font-semibold text-navy">Aubergine Crostini</h3>
+                            <span class="font-display text-lg font-bold text-terracotta">₹490</span>
+                        </div>
+                        <p class="text-charcoal/60 text-sm leading-relaxed mb-4">Smoky charred aubergine on sourdough with tahini drizzle, pomegranate, and fresh mint.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tag-vegan text-xs px-3 py-1 rounded-full font-medium">Vegan</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="dish-card bg-white rounded-xl overflow-hidden shadow-sm" data-category="beverages">
+                    <div class="overflow-hidden h-56">
+                        <img src="https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?w=600&q=80" alt="Hibiscus Cooler" class="dish-img w-full h-full object-cover">
+                    </div>
+                    <div class="p-6">
+                        <div class="flex items-start justify-between mb-3">
+                            <h3 class="font-display text-xl font-semibold text-navy">Hibiscus Agua Fresca</h3>
+                            <span class="font-display text-lg font-bold text-terracotta">₹220</span>
+                        </div>
+                        <p class="text-charcoal/60 text-sm leading-relaxed mb-4">House-made hibiscus concentrate with lime, mint, and sparkling water. Refreshingly tart.</p>
+                        <div class="flex flex-wrap gap-2">
+                            <span class="tag-vegan text-xs px-3 py-1 rounded-full font-medium">Vegan</span>
+                            <span class="tag-glutenfree text-xs px-3 py-1 rounded-full font-medium">Gluten-Free</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center mt-16 reveal-element">
+                <p class="text-charcoal/50 text-sm mb-4">Prices are approximate. All items are 100% pure vegetarian.</p>
+                <a href="reservations.html" class="inline-flex items-center gap-2 text-terracotta font-semibold text-sm uppercase tracking-wide hover:gap-4 transition-all">
+                    Reserve to Try <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-black border-t border-white/10 pt-16 pb-8">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div class="lg:col-span-1">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-10 h-10 rounded-full bg-terracotta flex items-center justify-center">
+                            <span class="font-display text-white text-lg font-bold">C</span>
+                        </div>
+                        <span class="font-display text-xl font-semibold text-white">Demo</span>
+                    </div>
+                    <p class="text-white/50 text-sm leading-relaxed mb-6">
+                        A place people romanticize. Slow, earthy, and cultured dining.
+                    </p>
+                    <div class="flex gap-4">
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/40 hover:bg-terracotta hover:text-white transition-all">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 rounded-full bg-white/5 flex items-center justify-center text-white/40 hover:bg-terracotta hover:text-white transition-all">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+                <div>
+                    <h4 class="font-display text-white font-semibold mb-6">Explore</h4>
+                    <ul class="space-y-3">
+                        <li><a href="menu.html" class="text-white/50 hover:text-terracotta text-sm transition-colors">Our Menu</a></li>
+                        <li><a href="story.html" class="text-white/50 hover:text-terracotta text-sm transition-colors">Our Story</a></li>
+                        <li><a href="gallery.html" class="text-white/50 hover:text-terracotta text-sm transition-colors">Gallery</a></li>
+                        <li><a href="reservations.html" class="text-white/50 hover:text-terracotta text-sm transition-colors">Reservations</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-display text-white font-semibold mb-6">Contact</h4>
+                    <ul class="space-y-3">
+                        <li class="text-white/50 text-sm flex items-start gap-2">
+                            <i data-lucide="map-pin" class="w-4 h-4 mt-0.5 flex-shrink-0"></i>
+                            C11, Lal Bahadur Nagar, Jaipur
+                        </li>
+                        <li class="text-white/50 text-sm flex items-center gap-2">
+                            <i data-lucide="phone" class="w-4 h-4 flex-shrink-0"></i>
+                            +91 98XXX XXXXX
+                        </li>
+                        <li class="text-white/50 text-sm flex items-center gap-2">
+                            <i data-lucide="clock" class="w-4 h-4 flex-shrink-0"></i>
+                            Daily 11AM – 11PM
+                        </li>
+                    </ul>
+                </div>
+            </div>
+            <div class="section-divider mb-8"></div>
+            <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+                <p class="text-white/30 text-sm">&copy; 2026 Demo. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <div class="sticky-cta lg:hidden bg-white border-t border-navy/10 p-4 shadow-lg" id="stickyCta">
+        <div class="flex gap-3">
+            <a href="tel:+9198XXXXXXXX" class="flex-1 flex items-center justify-center gap-2 bg-navy/5 text-navy py-3 rounded-full text-sm font-semibold">
+                <i data-lucide="phone" class="w-4 h-4"></i> Call
+            </a>
+            <a href="reservations.html" class="flex-[2] flex items-center justify-center gap-2 bg-terracotta text-white py-3 rounded-full text-sm font-semibold">
+                <i data-lucide="calendar" class="w-4 h-4"></i> Reserve Table
+            </a>
+        </div>
+    </div>
+    <script src="main.js"></script>
+</body>
+</html>
+
